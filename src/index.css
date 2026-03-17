@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: #0f111a;
+  --color-surface: #151822;
+  --color-border: #2a2f42;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  body {
+    @apply bg-background text-[#e2e8f0] font-sans antialiased selection:bg-[#3b82f6]/30;
+  }
+}
+
+@layer components {
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-[#2a2f42] rounded-full hover:bg-[#3a415c] transition-colors;
+  }
+
+  .glass-panel {
+    @apply bg-[#151822]/80 backdrop-blur-xl border border-border shadow-2xl;
+  }
+
+  .glass-input {
+    @apply w-full bg-[#1e2332]/50 border border-border rounded-xl px-4 py-3 text-[#e2e8f0] font-sans outline-none focus:border-blue-500/50 focus:bg-[#1e2332] focus:ring-2 focus:ring-blue-500/20 transition-all duration-300;
+  }
+
+  .code-editor {
+    @apply w-full bg-[#11131c] text-[#a5b4fc] font-mono text-sm leading-relaxed p-6 rounded-xl border border-border outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/20 resize-none transition-all duration-300 shadow-inner;
+  }
+
+  .btn-primary {
+    @apply flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-medium rounded-xl transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-blue-500/25 cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply flex items-center justify-center gap-2 px-6 py-3 bg-[#1e2332] hover:bg-border text-[#94a3b8] hover:text-white font-medium rounded-xl border border-border hover:border-[#3a415c] transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer;
+  }
+
+  .btn-icon {
+    @apply p-2.5 rounded-xl text-[#94a3b8] hover:text-white hover:bg-border transition-colors duration-200 border border-transparent hover:border-[#3a415c] cursor-pointer;
+  }
+}
